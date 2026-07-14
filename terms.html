@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use · Roux & Flame</title>
+  <!-- fonts: serif + sans mix -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (same as main) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f2;
+      color: #2d2a24;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.5rem;
+    }
+    a {
+      color: #b45f3a;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: #7d4428;
+      text-decoration: underline;
+    }
+    :root {
+      --primary: #b45f3a;
+      --primary-dark: #7d4428;
+      --secondary: #4e3e35;
+      --accent: #c39a7b;
+      --bg-soft: #f5efe8;
+      --card-bg: #ffffff;
+      --border-light: #e6dbd1;
+      --text-dark: #2d2a24;
+      --text-muted: #5f554a;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Domine', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-top: 1.8rem;
+      margin-bottom: 0.75rem;
+      color: #2d2a24;
+    }
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 2rem;
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 0.4rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    p {
+      margin-bottom: 1.25rem;
+      color: var(--text-dark);
+    }
+    .text-muted {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.3px;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+      text-decoration: none;
+      color: white;
+      transform: scale(0.98);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* ----- header / nav (clean) ----- */
+    .site-header {
+      padding: 1.8rem 0 1rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Domine', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--secondary);
+    }
+    .logo span {
+      color: var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--secondary);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* terms specific: card style, sections */
+    .terms-hero {
+      background: var(--bg-soft);
+      padding: 2.8rem 2.5rem;
+      border-radius: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .terms-hero h1 {
+      margin-top: 0;
+    }
+    .terms-hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 700px;
+    }
+
+    .terms-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2rem 2.2rem;
+      border: 1px solid var(--border-light);
+      margin-bottom: 2.5rem;
+    }
+    .terms-card h2 {
+      border-bottom: none;
+      margin-top: 0;
+    }
+    .terms-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .terms-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 1.2rem;
+    }
+    .terms-list li {
+      padding: 0.5rem 0 0.5rem 1.8rem;
+      position: relative;
+      color: var(--text-dark);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .terms-list li:last-child {
+      border-bottom: none;
+    }
+    .terms-list li::before {
+      content: "·";
+      position: absolute;
+      left: 0.2rem;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .highlight-box {
+      background: var(--bg-soft);
+      padding: 1.5rem 2rem;
+      border-radius: 1.2rem;
+      margin: 1.8rem 0;
+      border-left: 4px solid var(--primary);
+    }
+    .highlight-box p {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-light);
+      padding: 2.5rem 0 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--secondary);
+    }
+    .footer .col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .footer .col strong {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0 0.8rem; }
+      h1 { font-size: 2rem; }
+      .terms-hero { padding: 1.5rem; }
+      .terms-card { padding: 1.5rem; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (same as homepage/about) -->
+  <header class="site-header">
+    <div class="logo">Indigo Baker<span> & </span>Echo</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html" style="border-bottom-color: var(--primary);">Terms</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </div>
+  </header>
+
+  <!-- terms hero -->
+  <section class="terms-hero">
+    <h1>Terms of Use</h1>
+    <p>Welcome to Roux &amp; Flame. By accessing this website, you agree to comply with and be bound by the following terms. Please read them carefully — they govern your use of our content and community.</p>
+    <p style="margin-top:0.5rem; font-size:0.95rem;"><span style="background:white; padding:0.2rem 1rem; border-radius:40px; border:1px solid var(--border-light);">Last updated: July 2026</span></p>
+  </section>
+
+  <!-- terms content -->
+  <div class="terms-card">
+    <h2>1. Content &amp; Copyright</h2>
+    <p>All recipes, articles, photographs, and original content on Roux &amp; Flame are the intellectual property of the authors and the site. You may not reproduce, distribute, or republish any content without prior written consent, except for personal, non‑commercial use.</p>
+    <ul class="terms-list">
+      <li><strong>Personal use:</strong> You may print or save recipes for your own kitchen.</li>
+      <li><strong>Attribution:</strong> If you share an excerpt, you must credit Roux &amp; Flame and link to the original article.</li>
+      <li><strong>Commercial use:</strong> Requires explicit permission. Contact us for licensing.</li>
+    </ul>
+  </div>
+
+  <div class="terms-card">
+    <h2>2. User Contributions</h2>
+    <p>We love hearing from our readers. When you submit a comment, recipe, or pitch, you grant us a non‑exclusive, royalty‑free license to publish, edit, and promote it on our platform.</p>
+    <div class="highlight-box">
+      <p><strong>✨ Good faith:</strong> We moderate comments to foster a respectful, kind community. Spam, hate speech, or promotional content will be removed.</p>
+    </div>
+    <ul class="terms-list">
+      <li>You retain ownership of your original work.</li>
+      <li>We may edit for clarity or length, but will always preserve your voice.</li>
+      <li>By submitting, you confirm that your work does not infringe on third‑party rights.</li>
+    </ul>
+  </div>
+
+  <div class="terms-card">
+    <h2>3. Accuracy &amp; Liability</h2>
+    <p>We strive for precision in every recipe and guide. However, cooking involves variables — ingredient variations, equipment, and individual skill. Roux &amp; Flame is not liable for any mishaps, injuries, or disappointments in your kitchen.</p>
+    <ul class="terms-list">
+      <li><strong>Recipe testing:</strong> Every recipe is tested at least twice, but results may vary.</li>
+      <li><strong>Allergies &amp; dietary needs:</strong> Always check ingredients and consult a professional if you have severe allergies.</li>
+      <li><strong>External links:</strong> We are not responsible for the content or practices of linked sites.</li>
+    </ul>
+  </div>
+
+  <div class="terms-card">
+    <h2>4. Privacy &amp; Data</h2>
+    <p>Your privacy matters to us. Please review our <a href="privacy.html">Privacy Policy</a> and <a href="cookies.html">Cookies Policy</a> to understand how we handle your data. In brief: we collect minimal data, never sell it, and only use it to improve your experience.</p>
+    <ul class="terms-list">
+      <li>Email addresses are used solely for newsletters and occasional updates.</li>
+      <li>We use cookies for analytics and functionality — you can opt out at any time.</li>
+    </ul>
+  </div>
+
+  <div class="terms-card">
+    <h2>5. Disclaimer &amp; Changes</h2>
+    <p>Roux &amp; Flame provides content for informational and entertainment purposes. We reserve the right to update these Terms at any time. Continued use of the site constitutes acceptance of the current terms.</p>
+    <p style="margin-top:0.8rem;">If you have any questions, please <a href="contact.html">contact us</a> — we’re always happy to clarify.</p>
+  </div>
+
+  <!-- additional note / community promise -->
+  <div style="background:#2d2a24; color:#f2ede6; padding:2rem 2.2rem; border-radius:1.5rem; margin:2.5rem 0;">
+    <h2 style="color:#f2ede6; border-bottom:none; margin-top:0;">Our promise to you</h2>
+    <p style="color:#cbc2b7; max-width:700px;">We will always be transparent about our content, never accept payment for positive reviews, and keep our community a safe, respectful place. Thank you for being part of Roux &amp; Flame.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:1.5rem; margin-top:1.2rem;">
+      <span style="background:#3f3a33; padding:0.3rem 1.2rem; border-radius:40px; font-size:0.9rem;">🔍 fact‑checked</span>
+      <span style="background:#3f3a33; padding:0.3rem 1.2rem; border-radius:40px; font-size:0.9rem;">🧑‍🍳 tested</span>
+      <span style="background:#3f3a33; padding:0.3rem 1.2rem; border-radius:40px; font-size:0.9rem;">❤️ reader‑funded</span>
+    </div>
+  </div>
+
+  <!-- newsletter (same as about) -->
+  <div class="newsletter" style="background:#f5efe8; padding:2.5rem 2rem; border-radius:1.5rem; margin:3rem 0; text-align:center; border:1px solid var(--border-light);">
+    <h2 style="border-bottom:none; margin-top:0;">Never miss a recipe</h2>
+    <p style="color:var(--text-muted); max-width:500px; margin-left:auto; margin-right:auto;">Weekly essays, technique deep‑dives, and seasonal menus. No spam, ever.</p>
+    <form style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.8rem; margin-top:1.2rem;">
+      <input type="email" placeholder="your email address" style="background:white; border:1px solid var(--border-light); padding:0.8rem 1.5rem; border-radius:60px; color:#2d2a24; width:260px; font-size:0.95rem;" />
+      <button class="btn" type="submit" style="background:var(--primary); color:white;">Subscribe</button>
+    </form>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="col">
+      <strong>Roux &amp; Flame</strong>
+      <span style="font-size:0.85rem;">© 2026 · independent recipe journal</span>
+    </div>
+    <div class="col">
+      <a href="about.html">About</a>
+      <a href="#">Authors</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="col">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="#">RSS</a>
+    </div>
+    <div class="col">
+      <span>📘 150+ articles</span>
+      <span>⚙️ technique‑first</span>
+    </div>
+  </footer>
+
+  <div style="font-size:0.7rem; color:var(--text-muted); text-align:center; padding: 2rem 0 0.5rem; border-top: 1px solid var(--border-light); margin-top: 1.5rem;">
+    <span>authority recipe blog · content‑first · 12 articles featured</span>
+  </div>
+</div>
+</body>
+</html>

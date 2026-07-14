@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roux & Flame · authority recipe journal</title>
+  <!-- fonts: unique serif + sans mix -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f2;
+      color: #2d2a24;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.5rem;
+    }
+    a {
+      color: #b45f3a;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: #7d4428;
+      text-decoration: underline;
+    }
+    /* unique color palette: warm clay + fig */
+    :root {
+      --primary: #b45f3a;
+      --primary-dark: #7d4428;
+      --secondary: #4e3e35;
+      --accent: #c39a7b;
+      --bg-soft: #f5efe8;
+      --card-bg: #ffffff;
+      --border-light: #e6dbd1;
+      --text-dark: #2d2a24;
+      --text-muted: #5f554a;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Domine', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-top: 1.8rem;
+      margin-bottom: 0.75rem;
+      color: #2d2a24;
+    }
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 2rem;
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 0.4rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    p {
+      margin-bottom: 1.25rem;
+      color: var(--text-dark);
+    }
+    .text-muted {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.3px;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+      text-decoration: none;
+      color: white;
+      transform: scale(0.98);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* ----- header / nav (clean) ----- */
+    .site-header {
+      padding: 1.8rem 0 1rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Domine', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--secondary);
+    }
+    .logo span {
+      color: var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--secondary);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* ----- hero (content first) ----- */
+    .hero {
+      background: var(--bg-soft);
+      padding: 2.5rem 2rem;
+      border-radius: 1.5rem;
+      margin-bottom: 3.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+    .hero-content {
+      flex: 2;
+      min-width: 280px;
+    }
+    .hero-content h1 {
+      margin-top: 0;
+      font-size: 2.6rem;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      margin: 1.2rem 0 0.5rem;
+    }
+    .hero-tags span {
+      background: white;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border-light);
+      color: var(--secondary);
+    }
+    .hero-image {
+      flex: 1;
+      min-width: 200px;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+    }
+    .hero-image img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    /* ----- grid & cards (unique) ----- */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin: 2.5rem 0 1.2rem;
+    }
+    .section-head h2 {
+      border-bottom: none;
+      margin: 0;
+      font-size: 2rem;
+    }
+    .section-head .more-link {
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-bottom: 1rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.5rem 1.8rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      border: 1px solid var(--border-light);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      border-color: #c9b3a1;
+      box-shadow: 0 10px 25px -8px rgba(0,0,0,0.04);
+    }
+    .card .card-category {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .card h3 {
+      font-size: 1.3rem;
+      margin: 0.3rem 0 0.5rem;
+      font-weight: 700;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .card .meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border-light);
+      padding-top: 0.8rem;
+      margin-top: 0.5rem;
+    }
+    .card .meta span {
+      background: var(--bg-soft);
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+    }
+    .card img {
+      border-radius: 0.6rem;
+      margin-bottom: 0.8rem;
+      max-height: 160px;
+      width: 100%;
+      object-fit: cover;
+      background: #eee7df;
+    }
+
+    /* two-col layout for featured */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 1rem 0 2rem;
+    }
+    @media (max-width: 700px) {
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .featured-card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border-light);
+    }
+    .featured-card img {
+      margin-bottom: 1rem;
+      max-height: 180px;
+      width: 100%;
+      object-fit: cover;
+      background: #e2d5ca;
+    }
+
+    /* ----- FAQ & newsletter (clean) ----- */
+    .faq-block {
+      background: var(--bg-soft);
+      border-radius: 1.5rem;
+      padding: 2rem 2.2rem;
+      margin: 3rem 0;
+    }
+    .faq-item {
+      border-bottom: 1px solid #ddd0c4;
+      padding: 1rem 0;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-item h4 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin: 0 0 0.2rem;
+      color: var(--secondary);
+    }
+    .faq-item p {
+      margin: 0.2rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .newsletter {
+      background: #2d2a24;
+      color: #f2ede6;
+      padding: 2.5rem 2rem;
+      border-radius: 1.5rem;
+      margin: 3rem 0;
+      text-align: center;
+    }
+    .newsletter h2 {
+      color: #f2ede6;
+      border-bottom: none;
+      margin-top: 0;
+    }
+    .newsletter p {
+      color: #cbc2b7;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .newsletter form {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1.2rem;
+    }
+    .newsletter input {
+      background: #3f3a33;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      color: white;
+      width: 260px;
+      font-size: 0.95rem;
+    }
+    .newsletter input::placeholder {
+      color: #a69b8e;
+    }
+    .newsletter .btn {
+      background: var(--accent);
+      color: #2d2a24;
+    }
+    .newsletter .btn:hover {
+      background: #dbbca3;
+    }
+
+    /* ----- footer ----- */
+    .footer {
+      border-top: 1px solid var(--border-light);
+      padding: 2.5rem 0 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--secondary);
+    }
+    .footer .col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .footer .col strong {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* misc */
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border-light);
+      margin: 2rem 0;
+    }
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 600px) {
+      body { padding: 0 0.8rem; }
+      h1 { font-size: 2rem; }
+      .hero { padding: 1.5rem; }
+      .card-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- header -->
+    <header class="site-header">
+      <div class="logo">Indigo Baker<span> & </span>Echo</div>
+      <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+      </div>
+    </header>
+
+    <!-- hero (unique content-first) -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>The craft of cooking, <br />one recipe at a time.</h1>
+        <p>Roux & Flame is an independent recipe journal — no ads, no fluff. Deep-dive technique guides, ingredient science, and rigorously tested recipes from a community of chefs and home cooks.</p>
+        <div class="hero-tags">
+          <span>#sauce</span>
+          <span>#bread</span>
+          <span>#fermentation</span>
+          <span>#seasonal</span>
+          <span>#pastry</span>
+        </div>
+        <div style="margin-top: 1.2rem;">
+          <a href="#" class="btn">Explore recipes</a>
+          <a href="#" class="btn btn-outline" style="margin-left: 0.6rem;">Start here</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23dacfc4'/%3E%3Ccircle cx='120' cy='120' r='60' fill='%23b45f3a' opacity='0.3'/%3E%3Ccircle cx='280' cy='170' r='70' fill='%237d4428' opacity='0.2'/%3E%3Cpath d='M80 220 L320 220 L280 260 L120 260 Z' fill='%23c39a7b' opacity='0.4'/%3E%3C/svg%3E" alt="hero abstract — cooking craft" />
+      </div>
+    </section>
+
+    <!-- featured articles (2 main) -->
+    <div class="section-head">
+      <h2>Featured long‑reads</h2>
+      <a href="#" class="more-link">View all →</a>
+    </div>
+    <div class="featured-grid">
+      <article class="featured-card">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23ede5db'/%3E%3Crect x='80' y='100' width='120' height='80' fill='%23b45f3a' opacity='0.2'/%3E%3Crect x='300' y='60' width='180' height='120' fill='%237d4428' opacity='0.15'/%3E%3C/svg%3E" alt="featured article" />
+        <div class="card-category">Technique</div>
+        <h3>The emulsion principle: how to build stable sauces</h3>
+        <p>From vinaigrette to hollandaise, learn the science of emulsification with step‑by‑step experiments and troubleshooting.</p>
+        <div class="meta"><span>12 min read</span><span>advanced</span></div>
+      </article>
+      <article class="featured-card">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300' viewBox='0 0 600 300'%3E%3Crect width='600' height='300' fill='%23ddd2c5'/%3E%3Ccircle cx='200' cy='130' r='70' fill='%23c39a7b' opacity='0.2'/%3E%3Ccircle cx='420' cy='170' r='50' fill='%23b45f3a' opacity='0.2'/%3E%3C/svg%3E" alt="featured article" />
+        <div class="card-category">Ingredient</div>
+        <h3>Salt: the hidden architect of flavor and texture</h3>
+        <p>Diamond Crystal vs. Morton, brining science, and how salt transforms dough, meat, and even desserts.</p>
+        <div class="meta"><span>14 min read</span><span>essential</span></div>
+      </article>
+    </div>
+
+    <!-- beginner guides & expert resources (mixed grid) -->
+    <div class="section-head">
+      <h2>Beginner guides</h2>
+      <a href="#" class="more-link">Start simple →</a>
+    </div>
+    <div class="card-grid">
+      <div class="card"><div class="card-category">Guide</div><h3>Knife skills: 5 cuts every cook needs</h3><p>Julienne, brunoise, chiffonade — with photo references and practice drills.</p><div class="meta"><span>8 min</span><span>beginner</span></div></div>
+      <div class="card"><div class="card-category">Guide</div><h3>How to season a cast iron pan</h3><p>Step‑by‑step, with the science of polymerisation and maintenance.</p><div class="meta"><span>6 min</span><span>beginner</span></div></div>
+      <div class="card"><div class="card-category">Guide</div><h3>Mastering the perfect omelette</h3><p>French vs. American, heat control, and the secret to creamy curds.</p><div class="meta"><span>9 min</span><span>beginner</span></div></div>
+    </div>
+
+    <div class="section-head">
+      <h2>Expert resources</h2>
+      <a href="#" class="more-link">Deep dive →</a>
+    </div>
+    <div class="card-grid">
+      <div class="card"><div class="card-category">Resource</div><h3>Baker's percentages & hydration</h3><p>Formulas and tables for consistent sourdough and artisan bread.</p><div class="meta"><span>12 min</span><span>advanced</span></div></div>
+      <div class="card"><div class="card-category">Resource</div><h3>Flavor pairing matrix: 70+ ingredient combinations</h3><p>From chocolate‑chili to vanilla‑saffron, a reference for creative cooking.</p><div class="meta"><span>10 min</span><span>reference</span></div></div>
+    </div>
+
+    <!-- popular categories + trending topics (inline) -->
+    <div class="flex-between" style="margin: 2rem 0 0.5rem;">
+      <h2 style="border-bottom: none; margin:0;">Popular categories</h2>
+      <span class="text-muted">—</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; background: white; padding: 1.2rem 1.5rem; border-radius: 2rem; border: 1px solid var(--border-light); margin-bottom: 2rem;">
+      <span style="font-weight:500;">🥘 Sauces</span>
+      <span style="font-weight:500;">🍞 Bread</span>
+      <span style="font-weight:500;">🥩 Butchering</span>
+      <span style="font-weight:500;">🧀 Fermentation</span>
+      <span style="font-weight:500;">🍰 Pastry</span>
+      <span style="font-weight:500;">🌿 Herbs & spices</span>
+    </div>
+
+    <div class="flex-between">
+      <h2 style="border-bottom: none; margin:0;">Trending topics</h2>
+      <span class="text-muted">🔥 this month</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0.2rem 0 1.5rem;">
+      <span>#sourdough</span>
+      <span>#miso</span>
+      <span>#braising</span>
+      <span>#chocolate</span>
+      <span>#pasta</span>
+    </div>
+
+    <!-- latest articles (3) -->
+    <div class="section-head"><h2>Latest articles</h2><a href="#" class="more-link">All posts →</a></div>
+    <div class="card-grid">
+      <div class="card"><div class="card-category">Recipe</div><h3>Slow‑roasted lamb shoulder with garlic & rosemary</h3><p>Low‑and‑slow technique with a pan‑sauce that transforms into a velvety jus.</p><div class="meta"><span>11 min</span><span>main</span></div></div>
+      <div class="card"><div class="card-category">Technique</div><h3>How to clarify butter (and why it matters)</h3><p>Ghee, beurre noisette, and the science of milk solids.</p><div class="meta"><span>7 min</span><span>essential</span></div></div>
+      <div class="card"><div class="card-category">Ingredient</div><h3>Understanding flour: protein, ash, and milling</h3><p>Choose the right flour for every bake — from cake to pizza.</p><div class="meta"><span>9 min</span><span>reference</span></div></div>
+    </div>
+
+    <!-- in-depth tutorials & resource hub (two cards) -->
+    <div class="featured-grid" style="margin: 2rem 0;">
+      <div class="featured-card"><div class="card-category">Tutorial</div><h3>Baking with preferments: poolish, biga & levain</h3><p>Detailed fermentation schedules, hydration adjustments, and flavor development.</p><div class="meta"><span>18 min</span><span>tutorial</span></div></div>
+      <div class="featured-card"><div class="card-category">Resource hub</div><h3>Ultimate ingredient substitution guide</h3><p>Dairy, eggs, gluten‑free — tested swaps for every recipe.</p><div class="meta"><span>16 min</span><span>reference</span></div></div>
+    </div>
+
+    <!-- FAQ block (schema ready) -->
+    <div class="faq-block">
+      <h2 style="border-bottom: none; margin-top:0;">Frequently asked questions</h2>
+      <div class="faq-item"><h4>Why do you use weight measurements?</h4><p>Weighing ensures precision and reproducibility — especially in baking. We provide both metric and imperial for convenience.</p></div>
+      <div class="faq-item"><h4>Are the recipes tested?</h4><p>Every recipe is developed and tested at least three times by our team and contributor network.</p></div>
+      <div class="faq-item"><h4>How do I adjust for high altitude?</h4><p>We include altitude adjustments in each recipe where needed, plus a dedicated guide.</p></div>
+      <div class="faq-item"><h4>Can I submit my own recipe?</h4><p>Yes — we have a contributor program. Check our 'About' page for details.</p></div>
+    </div>
+
+    <!-- newsletter -->
+    <div class="newsletter">
+      <h2>Never miss a recipe</h2>
+      <p>Weekly essays, technique deep‑dives, and seasonal menus. No spam, ever.</p>
+      <form>
+        <input type="email" placeholder="your email address" />
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="col">
+        <strong>Roux & Flame</strong>
+        <span style="font-size:0.85rem;">© 2026 · independent recipe journal</span>
+      </div>
+      <div class="col">
+        <a href="#">About</a>
+        <a href="#">Authors</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="col">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">RSS</a>
+      </div>
+      <div class="col">
+        <span>📘 150+ articles</span>
+        <span>⚙️ technique‑first</span>
+      </div>
+    </footer>
+
+    <!-- internal linking hint: all articles would link internally -->
+    <div style="font-size:0.7rem; color:var(--text-muted); text-align:center; padding: 2rem 0 0.5rem; border-top: 1px solid var(--border-light); margin-top: 1.5rem;">
+      <span>authority recipe blog · content‑first · 12 articles featured</span>
+    </div>
+  </div>
+</body>
+</html>

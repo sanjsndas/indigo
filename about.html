@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About · Roux & Flame</title>
+  <!-- fonts: serif + sans mix -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;600;700&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (same as main) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7f2;
+      color: #2d2a24;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0.5rem;
+    }
+    a {
+      color: #b45f3a;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: #7d4428;
+      text-decoration: underline;
+    }
+    :root {
+      --primary: #b45f3a;
+      --primary-dark: #7d4428;
+      --secondary: #4e3e35;
+      --accent: #c39a7b;
+      --bg-soft: #f5efe8;
+      --card-bg: #ffffff;
+      --border-light: #e6dbd1;
+      --text-dark: #2d2a24;
+      --text-muted: #5f554a;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Domine', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin-top: 1.8rem;
+      margin-bottom: 0.75rem;
+      color: #2d2a24;
+    }
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 2rem;
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 0.4rem;
+    }
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+    p {
+      margin-bottom: 1.25rem;
+      color: var(--text-dark);
+    }
+    .text-muted {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.3px;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+      text-decoration: none;
+      color: white;
+      transform: scale(0.98);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* ----- header / nav (clean) ----- */
+    .site-header {
+      padding: 1.8rem 0 1rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: 'Domine', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--secondary);
+    }
+    .logo span {
+      color: var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--secondary);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 0.2rem;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* about specific: hero, team, values */
+    .about-hero {
+      background: var(--bg-soft);
+      padding: 2.8rem 2.5rem;
+      border-radius: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .about-hero h1 {
+      margin-top: 0;
+    }
+    .about-hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 700px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 2.5rem;
+    }
+    .value-card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1.5rem 1.8rem;
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+    .value-card .icon {
+      font-size: 2.6rem;
+      margin-bottom: 0.2rem;
+    }
+    .value-card h3 {
+      margin: 0.5rem 0 0.2rem;
+      font-size: 1.3rem;
+    }
+    .value-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .team-card {
+      background: white;
+      border-radius: 1.2rem;
+      padding: 1.5rem 1rem;
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+    .team-card .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #ddd0c4;
+      margin: 0 auto 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      color: var(--primary);
+      font-weight: 300;
+    }
+    .team-card h4 {
+      margin: 0.3rem 0 0;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+    }
+    .team-card .role {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .team-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0.5rem 0 0;
+    }
+
+    .contributor-section {
+      background: var(--bg-soft);
+      border-radius: 1.5rem;
+      padding: 2rem 2.2rem;
+      margin: 2.5rem 0;
+    }
+    .contributor-section h2 {
+      border-bottom: none;
+      margin-top: 0;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border-light);
+      padding: 2.5rem 0 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--secondary);
+    }
+    .footer .col {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .footer .col strong {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 0 0.8rem; }
+      h1 { font-size: 2rem; }
+      .about-hero { padding: 1.5rem; }
+      .values-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (same as homepage) -->
+  <header class="site-header">
+    <div class="logo">Indigo Baker<span> & </span>Echo</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" style="border-bottom-color: var(--primary);">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </div>
+  </header>
+
+  <!-- about hero -->
+  <section class="about-hero">
+    <h1>About Roux &amp; Flame</h1>
+    <p style="font-size:1.2rem; font-weight:400;">An independent recipe journal built on trust, technique, and the joy of cooking. We are chefs, writers, and home cooks who believe that great food starts with understanding.</p>
+    <p>Founded in 2020, Roux &amp; Flame has grown into a small but dedicated community. We publish long‑form guides, rigorously tested recipes, and ingredient deep‑dives — all without ads, paywalls, or noise. Our mission is to empower you in the kitchen with knowledge that lasts.</p>
+    <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.8rem;">
+      <a href="#" class="btn">Meet the team</a>
+      <a href="#" class="btn btn-outline">Our values</a>
+    </div>
+  </section>
+
+  <!-- values / pillars -->
+  <h2>What we stand for</h2>
+  <div class="values-grid">
+    <div class="value-card"><div class="icon">🔬</div><h3>Precision</h3><p>Every recipe is measured in grams, tested multiple times, and adjusted for real kitchens.</p></div>
+    <div class="value-card"><div class="icon">🌱</div><h3>Seasonality</h3><p>We cook with the calendar — embracing farmers' markets and local produce.</p></div>
+    <div class="value-card"><div class="icon">📖</div><h3>Storytelling</h3><p>Food carries history. We explore the origins, science, and culture behind every dish.</p></div>
+    <div class="value-card"><div class="icon">🤝</div><h3>Community</h3><p>We learn from each other. Our comment sections and contributor program are open and welcoming.</p></div>
+  </div>
+
+  <!-- team section -->
+  <h2>Editorial team</h2>
+  <p class="text-muted" style="margin-bottom:1.5rem;">The people behind the recipes, words, and photography.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="avatar">👩‍🍳</div>
+      <h4>Elena Roux</h4>
+      <div class="role">Editor-in-Chief / Chef</div>
+      <p>Classically trained, obsessed with sauce theory and fermentation.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">👨‍🍳</div>
+      <h4>Marcus Flame</h4>
+      <div class="role">Recipe Developer</div>
+      <p>Baker, butcher, and the guy who tests every bread recipe five times.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">📝</div>
+      <h4>Priya Sharma</h4>
+      <div class="role">Food Writer</div>
+      <p>Storyteller with a passion for spice routes and regional cooking.</p>
+    </div>
+    <div class="team-card">
+      <div class="avatar">📸</div>
+      <h4>Liam O'Brien</h4>
+      <div class="role">Photographer</div>
+      <p>Lighting, composition, and making food look as good as it tastes.</p>
+    </div>
+  </div>
+
+  <!-- contributor program -->
+  <div class="contributor-section">
+    <h2>Become a contributor</h2>
+    <p style="margin-bottom:0.8rem;">We welcome pitches from home cooks, chefs, and food writers. If you have a unique recipe, a technique guide, or an ingredient story, we’d love to hear from you.</p>
+    <ul style="margin-left:1.5rem; margin-bottom:1.2rem; color:var(--text-muted);">
+      <li>We pay fair rates for original work.</li>
+      <li>All recipes are tested by our team.</li>
+      <li>You keep the rights to your photos and text.</li>
+    </ul>
+    <a href="#" class="btn">Submit a pitch</a>
+  </div>
+
+  <!-- FAQ (selected about-related) -->
+  <div style="background:white; border-radius:1.5rem; padding:1.8rem 2rem; border:1px solid var(--border-light); margin:2.5rem 0;">
+    <h2 style="border-bottom:none; margin-top:0;">Frequently asked</h2>
+    <div style="display:grid; gap:1rem;">
+      <div><h4 style="font-family:'Inter',sans-serif; font-weight:600; margin:0.2rem 0;">Is Roux &amp; Flame ad‑free?</h4><p style="margin:0.2rem 0 0; color:var(--text-muted);">Yes. We are funded by our readers and a small subscription program. No pop‑ups, no sponsored content.</p></div>
+      <div><h4 style="font-family:'Inter',sans-serif; font-weight:600; margin:0.2rem 0;">How often do you publish?</h4><p style="margin:0.2rem 0 0; color:var(--text-muted);">We publish 2–3 long‑form articles per week, plus seasonal menus and technique guides.</p></div>
+      <div><h4 style="font-family:'Inter',sans-serif; font-weight:600; margin:0.2rem 0;">Can I use your recipes for my blog?</h4><p style="margin:0.2rem 0 0; color:var(--text-muted);">We encourage sharing with attribution. Please see our Terms for details.</p></div>
+    </div>
+  </div>
+
+  <!-- newsletter (same as homepage) -->
+  <div class="newsletter" style="background:#2d2a24; color:#f2ede6; padding:2.5rem 2rem; border-radius:1.5rem; margin:3rem 0; text-align:center;">
+    <h2 style="color:#f2ede6; border-bottom:none; margin-top:0;">Never miss a recipe</h2>
+    <p style="color:#cbc2b7; max-width:500px; margin-left:auto; margin-right:auto;">Weekly essays, technique deep‑dives, and seasonal menus. No spam, ever.</p>
+    <form style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.8rem; margin-top:1.2rem;">
+      <input type="email" placeholder="your email address" style="background:#3f3a33; border:none; padding:0.8rem 1.5rem; border-radius:60px; color:white; width:260px; font-size:0.95rem;" />
+      <button class="btn" type="submit" style="background:var(--accent); color:#2d2a24;">Subscribe</button>
+    </form>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="col">
+      <strong>Roux &amp; Flame</strong>
+      <span style="font-size:0.85rem;">© 2026 · independent recipe journal</span>
+    </div>
+    <div class="col">
+      <a href="#">About</a>
+      <a href="#">Authors</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="col">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">RSS</a>
+    </div>
+    <div class="col">
+      <span>📘 150+ articles</span>
+      <span>⚙️ technique‑first</span>
+    </div>
+  </footer>
+
+  <div style="font-size:0.7rem; color:var(--text-muted); text-align:center; padding: 2rem 0 0.5rem; border-top: 1px solid var(--border-light); margin-top: 1.5rem;">
+    <span>authority recipe blog · content‑first · 12 articles featured</span>
+  </div>
+</div>
+</body>
+</html>
